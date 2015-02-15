@@ -4,17 +4,17 @@
 2. 输入明文密码 pass  
 3. 获得 RSA 密钥 m,e  
 4. 生成小于等于 len 的二进制数据 secret  
-5. 加密 pass`=encrypt(pass.getBytes("utf-8"), m, e), secret`=encrypt(secret, m, e)  
-6. 传递的参数是 原有的uid, pass`, secret`  
-7. 验证 pass` , 如正确返回 uid 对应的 user 对象  
+5. 加密 pass'=encrypt(pass.getBytes("utf-8"), m, e), secret'=encrypt(secret, m, e)  
+6. 传递的参数是 原有的uid, pass', secret'  
+7. 验证 pass' , 如正确返回 uid 对应的 user 对象  
   
 ## 多点登录实现  
 1. 输入明文密码 plain  
 2. 获得 RSA 密钥 m,e  
-3. 生成 RSA 密钥 m`,d`,e`  
-4. 加密 pass`=encrypt(pass.getBytes("utf-8"), m, e)  
-5. 传递的参数是 原有的uid, pass`, m`, e`  
-6. 验证 pass`, 如正确返回 uid 对应的 user 对象, 以及 secret`=encrypt(secret, m`, e`)  
+3. 生成 RSA 密钥 m',d',e'  
+4. 加密 pass'=encrypt(pass.getBytes("utf-8"), m, e)  
+5. 传递的参数是 原有的uid, pass', m', e'  
+6. 验证 pass', 如正确返回 uid 对应的 user 对象, 以及 secret'=encrypt(secret, m', e')  
 6.1. 其中 secret 是之前约定的 secret  
   
 ## 签名实现  
