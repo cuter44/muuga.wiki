@@ -21,6 +21,8 @@
 * 在 `src/test/user/Login.java` 提供了样例代码, 使用以下命令执行演示:  
 
   ````Bash
+  vim src/muuga.public.properties
+  # 修改 src/muuga.public.properties : muuga.server.api.baseurl 的属性为待测试的API基址
   ant build-all  
   ant test-login  
   ````
