@@ -12,14 +12,21 @@
 ## 多点登录实现  
 1. 输入明文密码 plain  
 2. 获得 RSA 密钥 m,e  
-3. 生成 RSA 密钥 m',d',e'  
+3. **客户端生成 RSA 密钥 m',d',e'**  
 4. 加密 pass'=encrypt(pass.getBytes("utf-8"), m, e)  
 5. 传递的参数是 原有的uid, pass', m', e'  
-6. 验证 pass', 如正确返回 uid 对应的 user 对象, 以及 secret'=encrypt(secret, m', e')  
-6.1. 其中 secret 是之前约定的 secret  
+6. 服务器验证 pass', 如正确返回 uid 对应的 user 对象, 以及 secret'=encrypt(secret, m', e')  
+   其中 secret 是之前约定的 secret  
+
+* 在 `src/test/user/Login.java` 提供了样例代码, 使用以下命令执行演示:  
+
+  ````Bash
+  ant build-all  
+  ant test-login  
+  ````
   
 ## 签名实现  
 1. 参数按 key 的字典序排序  
-2. tmp=contact(key1.getBytes("utf-8"), value1.getBytes("utf-8"), key2.getBytes("utf-8"), value2.getBytes("utf-8"), ..., secret)  
+2. tmp=concat(key1.getBytes("utf-8"), value1.getBytes("utf-8"), key2.getBytes("utf-8"), value2.getBytes("utf-8"), ..., secret)  
 3. sign=md5(tmp)  
 4. 传递的参数是 原有的参数, sign
