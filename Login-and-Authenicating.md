@@ -1,6 +1,6 @@
 # 登录和API签名方法
 
-## 单点登录实现(× Abandoned)  
+## 单点登录实现(× 已放弃使用)  
 1. 取得服务器端参数, 其中包括签名密钥的长度 len            
 2. 输入明文密码 pass  
 3. 获得 RSA 密钥 m,e  
@@ -24,11 +24,20 @@
   vim src/muuga.public.properties
   # 修改 src/muuga.public.properties : muuga.server.api.baseurl 的属性为待测试的API基址
   ant build-all  
-  ant test-login  
+  ant run -Drun.main=test.user.Login
   ````
   
 ## 签名实现  
 1. 参数按 key 的字典序排序  
-2. tmp=concat(key1.getBytes("utf-8"), value1.getBytes("utf-8"), key2.getBytes("utf-8"), value2.getBytes("utf-8"), ..., secret)  
-3. sign=md5(tmp)  
-4. 传递的参数是 原有的参数, sign
+2. `byte[] tmp=(k1+v1+k2+v2+...+sign).getBytes("utf-8")`  
+3. `s=md5(tmp)`  
+4. 传递给服务器参数: `k1=v1&k2=v2&...&s=:s`  
+
+* 在 `src/test/authorize/Sign.java` 提供了样例代码, 使用以下命令执行演示:
+
+  ````Bash
+  vim src/muuga.public.properties
+  # 修改 src/muuga.public.properties : muuga.server.api.baseurl 的属性为待测试的API基址
+  ant build-all  
+  ant run -Drun.main=test.authorize.Sign
+  ````
