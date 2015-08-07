@@ -31,7 +31,7 @@
 1. 参数按 key 的字典序排序  
 2. `byte[] tmp=(k1+v1+k2+v2+...+sign).getBytes("utf-8")`  
 3. `s=md5(tmp)`  
-4. 传递给服务器参数: `k1=v1&k2=v2&...&s=:s`  
+4. 传递给服务器参数: `k1=v1&k2=v2&...&s=:s` (顺序不敏感)  
 
 * 在 `src/test/authorize/Sign.java` 提供了样例代码, 使用以下命令执行演示:
 
